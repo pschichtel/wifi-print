@@ -1,0 +1,59 @@
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; display: flex; align-items: flex-start;
+  font: 16px/1.4 Arial, sans-serif;
+  color: #1b1f24; background: #e4e7ea;
+}
+form {
+  flex: 0 0 360px; min-height: 100vh; padding: 24px; background: #fff;
+  display: flex; flex-direction: column; gap: 16px;
+}
+h1 { margin: 0; font-size: 22px; }
+label { display: block; font-weight: 600; font-size: 14px; }
+label.check { display: flex; gap: 8px; align-items: center; }
+input:not([type=checkbox]), select {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit;
+  font-size: 16px; color: inherit; background: #fff; border: 1px solid #8a939c; border-radius: 6px;
+}
+input[type=checkbox] { width: 18px; height: 18px; margin: 0; }
+:focus-visible { outline: 3px solid #2f6fdb; outline-offset: 1px; }
+small { display: block; font-weight: 400; color: #56606a; margin-top: 4px; }
+.group { display: flex; flex-direction: column; gap: 16px; }
+summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+details .group { margin-top: 16px; }
+button {
+  padding: 12px; font: inherit; font-weight: 600; color: #fff; background: #1b4fa8;
+  border: 0; border-radius: 6px; cursor: pointer;
+}
+button:disabled { background: #6d7680; cursor: not-allowed; }
+#messages { margin: 0; padding: 0; list-style: none; font-size: 14px; color: #8a3b00; }
+#payload { font: 12px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; color: #56606a; }
+main { flex: 1; min-width: 0; padding: 24px; display: flex; justify-content: center; }
+
+/* Everything on the sheet is sized relative to its width, so preview == print. */
+#sheet {
+  width: min(100%, calc((100vh - 48px) * 210 / 297)); aspect-ratio: 210 / 297;
+  background: #fff; color: #000; box-shadow: 0 2px 12px #0003;
+  container-type: inline-size; position: sticky; top: 24px; overflow: hidden;
+}
+#layout { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); justify-items: center; }
+#ssidOut { align-self: center; width: 84cqw; height: 25.2cqw; overflow: visible; }
+#ssidOut text { font-family: Arial, sans-serif; font-weight: 700; white-space: pre; text-rendering: geometricPrecision; }
+#qr { width: 76cqw; height: 76cqw; }
+#qr svg { display: block; width: 100%; height: 100%; }
+
+@media (max-width: 760px) {
+  body { flex-direction: column; }
+  form { flex: none; width: 100%; min-height: 0; }
+  main { width: 100%; }
+  #sheet { width: 100%; position: static; }
+}
+@media print {
+  body { display: block; background: #fff; min-height: 0; }
+  form { display: none; }
+  main { display: block; padding: 0; }
+  /* 1mm short of A4 so rounding can never spill onto a second page */
+  #sheet { width: 210mm; height: 296mm; aspect-ratio: auto; box-shadow: none; position: static; }
+}
