@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiFi QR code</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="form" autocomplete="off">
+  <h1>WiFi QR code</h1>
+
+  <label>Network name (SSID)
+    <input id="ssid" autofocus spellcheck="false" autocapitalize="off">
+  </label>
+
+  <label>Security
+    <select id="type">
+      <option value="WPA">WPA / WPA2 / WPA3 Personal</option>
+      <option value="SAE">WPA3 Personal only (SAE)</option>
+      <option value="WPA2-EAP">WPA2 Enterprise (EAP)</option>
+      <option value="WEP">WEP</option>
+      <option value="nopass">None (open network)</option>
+    </select>
+    <small data-for="SAE">If a phone rejects this code, use the first option instead.</small>
+    <small data-for="WPA2-EAP">Many phone cameras can't join enterprise networks from a QR code. Test it before you print.</small>
+  </label>
+
+  <label data-for="WPA SAE WPA2-EAP WEP">Password
+    <input id="password" spellcheck="false" autocapitalize="off">
+  </label>
+
+  <div class="group" data-for="WPA2-EAP">
+    <label>EAP method
+      <select id="eap"><option>PEAP</option><option>TTLS</option><option>TLS</option><option>PWD</option></select>
+    </label>
+    <label>Phase 2 authentication
+      <select id="phase2"><option value="">None</option><option selected>MSCHAPV2</option><option>MSCHAP</option><option>PAP</option><option>GTC</option></select>
+    </label>
+    <label>Identity (username)
+      <input id="identity" spellcheck="false" autocapitalize="off">
+    </label>
+    <label>Anonymous identity
+      <input id="anonymous" spellcheck="false" autocapitalize="off">
+    </label>
+  </div>
+
+  <label class="check"><input type="checkbox" id="hidden"> Hidden network</label>
+
+  <details data-for="WPA SAE">
+    <summary>Advanced WPA3 settings</summary>
+    <div class="group">
+      <label>Transition disable
+        <input id="transition" spellcheck="false" placeholder="e.g. 1">
+        <small>Hex bitmask. 1 stops devices falling back to WPA2.</small>
+      </label>
+      <label>SAE password identifier
+        <input id="passwordId" spellcheck="false" autocapitalize="off">
+      </label>
+      <label>SAE-PK public key
+        <input id="publicKey" spellcheck="false" autocapitalize="off">
+        <small>Base64-encoded.</small>
+      </label>
+    </div>
+  </details>
+
+  <ul id="messages" aria-live="polite"></ul>
+  <button id="print" disabled>Print</button>
+  <div id="payload"></div>
+</form>
+
+<main>
+  <div id="sheet"><div id="layout">
+    <svg id="ssidOut" viewBox="0 0 3360 1008" role="img"></svg>
+    <div id="qr"></div>
+  </div></div>
+</main>
+
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

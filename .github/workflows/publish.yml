@@ -1,0 +1,32 @@
+name: Publish to gh-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # gh-pages only ever holds one commit containing the generated site.
+      - name: Push site to gh-pages
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          cp index.html style.css app.js qrcode.js "$RUNNER_TEMP/site/"
+          touch "$RUNNER_TEMP/site/.nojekyll"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git --work-tree="$RUNNER_TEMP/site" checkout --orphan gh-pages
+          git --work-tree="$RUNNER_TEMP/site" add --all
+          git --work-tree="$RUNNER_TEMP/site" commit -m "Publish $GITHUB_SHA"
+          git push --force origin gh-pages
